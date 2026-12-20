@@ -1,0 +1,275 @@
+/* Visual refresh layer: keeps the compiled app's behavior intact. */
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+  overscroll-behavior-y: contain;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: rgba(0, 184, 117, 0.22);
+  color: inherit;
+}
+
+@media (prefers-color-scheme: dark) {
+:root {
+  color-scheme: dark;
+  --wallet-canvas: #0d0f10;
+  --wallet-shell: #111315;
+  --wallet-surface: #242729;
+  --wallet-surface-raised: #2b2e30;
+  --wallet-line: rgba(255, 255, 255, 0.08);
+  --wallet-text: #f4f7f5;
+  --wallet-muted: #a9b0ae;
+  --wallet-teal: #20c9a0;
+  --wallet-teal-deep: #087d61;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background: var(--wallet-canvas);
+  color: var(--wallet-text);
+}
+
+body {
+  margin: 0;
+  overscroll-behavior-y: contain;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: rgba(32, 201, 160, 0.32);
+  color: #fff;
+}
+
+/* Main app canvas and page shells. */
+[class~="bg-[#eef1f5]"],
+[class~="bg-[#f4f5f7]"],
+[class~="bg-[#f5f6f8]"],
+[class~="bg-[#f5f7fa]"] {
+  background-color: var(--wallet-shell) !important;
+}
+
+/* Elevated cards, sheets, form controls, and navigation surfaces. */
+[class~="bg-white"],
+[class~="bg-[#f7f8fa]"],
+[class~="bg-[#f8f9fb]"],
+[class~="bg-[#f3f4f6]"],
+[class~="bg-[#ededf0]"],
+[class~="bg-[#f8fafc]"],
+[class~="bg-slate-50"],
+[class~="bg-slate-100"],
+[class~="bg-slate-200"] {
+  background-color: var(--wallet-surface) !important;
+  color: var(--wallet-text);
+}
+
+[class~="bg-[#1e2024]"],
+[class~="bg-[#1f2124]"],
+[class~="bg-[#212326]"] {
+  background-color: var(--wallet-surface-raised) !important;
+}
+
+/* Keep the vivid brand accent for primary actions and balance highlights. */
+[class~="bg-[#00b875]"],
+[class~="bg-[#00a367]"],
+[class~="bg-[#00a669]"],
+[class~="bg-[#00a859]"] {
+  background-color: var(--wallet-teal) !important;
+  color: #06291f !important;
+}
+
+/* Tinted status surfaces become dark, legible versions of their existing states. */
+[class~="bg-[#e8f8f1]"],
+[class~="bg-[#e9f7f1]"],
+[class~="bg-[#eaf8f1]"],
+[class~="bg-[#eef9f4]"],
+[class~="bg-[#eefaf4]"],
+[class~="bg-[#effbf6]"],
+[class~="bg-[#f1faf5]"],
+[class~="bg-emerald-50"],
+[class~="bg-emerald-100"] {
+  background-color: #14372d !important;
+}
+
+[class~="bg-amber-50"],
+[class~="bg-amber-100"],
+[class~="bg-[#fef3c7]"],
+[class~="bg-[#fff8e1]"],
+[class~="bg-[#fff3cd]"] {
+  background-color: #342b18 !important;
+}
+
+[class~="bg-rose-50"],
+[class~="bg-rose-100"],
+[class~="bg-[#fff1f2]"],
+[class~="bg-[#ffe4e6]"],
+[class~="bg-[#fef2f2]"] {
+  background-color: #382125 !important;
+}
+
+[class~="bg-[#eef6ff]"],
+[class~="bg-[#dff2ff]"],
+[class~="bg-[#e6f4ff]"] {
+  background-color: #1b2c39 !important;
+}
+
+/* Replace pale promo/header gradients with restrained dark depth. */
+[class*="from-[#e6f9f0]"],
+[class*="from-[#e3f9f0]"],
+[class*="from-[#e4f9f0]"],
+[class*="from-[#effbf6]"],
+[class*="from-[#96f6d7]"] {
+  background-image: linear-gradient(135deg, #15382d 0%, #1d2824 58%, #202426 100%) !important;
+}
+
+[class*="from-[#fffbeb]"] {
+  background-image: linear-gradient(135deg, #342c1c 0%, #29251e 65%, #242729 100%) !important;
+}
+
+/* Primary and secondary text. */
+[class~="text-[#191b22]"],
+[class~="text-[#343844]"],
+[class~="text-[#222630]"],
+[class~="text-[#14171f]"],
+[class~="text-[#111315]"],
+[class~="text-slate-900"],
+[class~="text-slate-700"] {
+  color: var(--wallet-text) !important;
+}
+
+[class~="text-[#4b505d]"],
+[class~="text-[#5c6270]"],
+[class~="text-[#6d7280]"],
+[class~="text-[#767b87]"],
+[class~="text-[#7f838c]"],
+[class~="text-[#8b909a]"],
+[class~="text-[#9ea3ae]"],
+[class~="text-[#a2a7b2]"],
+[class~="text-slate-600"],
+[class~="text-slate-500"],
+[class~="text-slate-400"] {
+  color: var(--wallet-muted) !important;
+}
+
+[class~="text-[#00b875]"],
+[class~="text-[#00995c]"],
+[class~="text-[#009960]"],
+[class~="text-[#00a367]"],
+[class~="text-[#00a669]"],
+[class~="text-[#00a859]"] {
+  color: #59e1ba !important;
+}
+
+[class~="text-amber-900"],
+[class~="text-amber-700"],
+[class~="text-amber-600"],
+[class~="text-[#92400e]"],
+[class~="text-[#9a3412]"],
+[class~="text-[#9a6700]"],
+[class~="text-[#b45309]"] {
+  color: #f4c76b !important;
+}
+
+[class~="text-rose-900"],
+[class~="text-rose-800"],
+[class~="text-rose-700"],
+[class~="text-rose-600"],
+[class~="text-rose-500"] {
+  color: #ff8792 !important;
+}
+
+[class~="text-emerald-700"] {
+  color: #72e2b1 !important;
+}
+
+/* Replace pale borders/dividers with quiet charcoal separation. */
+[class~="border-slate-50"],
+[class~="border-slate-100"],
+[class~="border-slate-200"],
+[class~="border-slate-300"],
+[class~="divide-slate-50"],
+[class~="divide-slate-100"],
+[class~="divide-slate-200"] {
+  border-color: var(--wallet-line) !important;
+}
+
+[class~="border-[#aae8cd]"],
+[class~="border-[#b5eed8]"],
+[class~="border-[#bdebd6]"],
+[class~="border-[#cdeee0]"],
+[class~="border-[#d4f4e5]"],
+[class~="border-[#d6f5e6]"],
+[class~="border-[#dcf3e9]"],
+[class~="border-[#00b875]"] {
+  border-color: rgba(32, 201, 160, 0.28) !important;
+}
+
+/* Inputs, selection, and touch feedback. */
+input,
+select,
+textarea {
+  color: var(--wallet-text) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #87908d !important;
+  opacity: 1;
+}
+
+button,
+a,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+button:active,
+a:active,
+[role="button"]:active {
+  transform: scale(0.985);
+}
+
+button:focus-visible,
+a:focus-visible,
+[role="button"]:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--wallet-teal) !important;
+  outline-offset: 3px;
+}
+
+/* Give card surfaces a little separation without changing layout or dimensions. */
+[class~="bg-white"].rounded-2xl,
+[class~="bg-white"].rounded-3xl,
+[class~="bg-[#f7f8fa]"].rounded-2xl,
+[class~="bg-[#f8f9fb]"].rounded-2xl,
+[class~="bg-[#f4f5f7]"].rounded-2xl {
+  border: 1px solid var(--wallet-line);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+}
+}
+
+@media (max-width: 360px) {
+  body {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

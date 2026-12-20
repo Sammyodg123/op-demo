@@ -3,8 +3,6 @@
   "name": "OPay",
   "short_name": "OPay",
   "description": "Mobile banking, instant transfers, airtime, mobile data, and digital receipts.",
-  "theme_color": "#00b875",
-  "background_color": "#f4f5f7",
   "display": "standalone",
   "orientation": "portrait",
   "start_url": "./",

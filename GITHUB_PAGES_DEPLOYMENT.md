@@ -1,6 +1,7 @@
 # GitHub Pages deployment package
 
-This folder contains the built static frontend. Keep `index.html`, `manifest.webmanifest`, the icon files, and the `assets/` folder together at the repository root.
+This folder contains the built static frontend. Keep `index.html`, `theme.css`, `manifest.webmanifest`, the icon files, and the `assets/` folder together at the repository root.
+The interface follows the device appearance setting: dark mode uses the charcoal-and-teal theme, while light mode retains the original light styling.
 
 ## Publish with GitHub Pages
 
